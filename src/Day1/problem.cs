@@ -7,7 +7,7 @@ public class Problem
     // Take top 3
     readonly int n = 3;
 
-    static int GetTopValues(IEnumerable<string> lines, int n, bool top)
+    static int GetTopValuesProduct(IEnumerable<string> lines, int n, bool top)
     {
         var groups = lines
             .GroupBy(l => l)
@@ -21,12 +21,12 @@ public class Problem
 
         if (top)
         {
-            Console.Error.WriteLine("Top 3");
+            Console.Error.WriteLine($"Top {top}");
             groups = groups.Reverse().Take(n);
         }
         else
         {
-            Console.Error.WriteLine("Bottom 3");
+            Console.Error.WriteLine($"Bottom {top}");
             groups = groups.Take(n);
         }
         
@@ -46,18 +46,19 @@ public class Problem
     {
         // Each container contains 1 of 6 items the elves need
         // Input: List of container IDs
-        // Task: Identify the three most common IDs in the list
+        // Task: Identify the three most common IDs in the list and get their product.
         Console.Error.WriteLine("Day 1 - Part 1");
         var lines = File.ReadLines(input);
-        var res = GetTopValues(lines, n, true);
+        var res = GetTopValuesProduct(lines, n, true);
         Console.WriteLine(res);
     }
 
     public void Part2()
     {
+        // Task: Identify the three least common IDs in the list and get their product.
         Console.Error.WriteLine("Day 1 - Part 2");
         var lines = File.ReadLines(input);
-        var res = GetTopValues(lines, n, false);
+        var res = GetTopValuesProduct(lines, n, false);
         Console.WriteLine(res);
     }
 }
