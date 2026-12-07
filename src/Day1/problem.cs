@@ -7,7 +7,7 @@ public class Problem
     // Take top 3
     readonly int n = 3;
 
-    static int GetTopValuesProduct(IEnumerable<string> lines, int n, bool top)
+    public static int GetTopValuesProduct(IEnumerable<string> lines, int n, bool top)
     {
         var groups = lines
             .GroupBy(l => l)
@@ -29,7 +29,7 @@ public class Problem
             Console.Error.WriteLine($"Bottom {top}");
             groups = groups.Take(n);
         }
-        
+
         foreach (var group in groups)
         {
             Console.Error.WriteLine(group);
