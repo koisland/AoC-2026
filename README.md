@@ -10,3 +10,8 @@ Formatting:
 ```bash
 dotnet format src/
 ```
+
+Testing:
+```bash
+dotnet test tests/
+```

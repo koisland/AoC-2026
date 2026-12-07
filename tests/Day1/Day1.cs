@@ -1,6 +1,6 @@
-﻿namespace Day1Tests;
+﻿namespace tests.Day1;
 
-public class Day1Tests
+public class GetTopValuesProductTests
 {
     readonly List<string> lines = [
         "57",
