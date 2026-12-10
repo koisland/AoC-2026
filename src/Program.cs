@@ -11,5 +11,6 @@ class Program
 
         var day_2 = new Day2.Problem();
         day_2.Part1();
+        day_2.Part2();
     }
 }

@@ -26,4 +26,14 @@ public class GetTraveledDstTests
         var res = Program.Day2.Problem.GetTraveledDst(waypoint_pattern, program);
         Assert.Equal(res, exp_dst);
     }
+
+    [Theory]
+    [InlineData("vrvbvg", 33)]
+    [InlineData("groovyyoyo", 55)]
+    [InlineData("roygbvroygbvroygbv", 103)]
+    public void CorrectDstMax(string program, int exp_dst)
+    {
+        var res = Program.Day2.Problem.GetTraveledDstMax(waypoint_pattern, program);
+        Assert.Equal(res, exp_dst);
+    }
 }
