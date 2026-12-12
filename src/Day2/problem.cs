@@ -12,7 +12,7 @@ public class Problem
             return 0;
         }
         int dst = 0;
-        
+
         // r, 0
         // o, 1
         // y, 2
@@ -24,7 +24,7 @@ public class Problem
         Dictionary<char, int> wp_idxs = wp_ptn
             .Select((elem, idx) => (elem, idx))
             .ToDictionary();
-        
+
         // Remain wps to decrement
         Dictionary<char, int> wp_prog = prog
             .GroupBy(elem => elem)
@@ -76,13 +76,13 @@ public class Problem
             }
             char resolved_max_wp = max_wp ?? '?';
             int max_wp_idx = wp_idxs[resolved_max_wp];
-            
+
             dst += max_wp_dst;
             prev_wp_idx = max_wp_idx;
             // Console.WriteLine($"{resolved_max_wp} - {max_wp_dst}");
 
             // Decrement used wp
-            wp_prog[resolved_max_wp] -= 1; 
+            wp_prog[resolved_max_wp] -= 1;
 
         }
 
@@ -97,7 +97,7 @@ public class Problem
             return 0;
         }
         int dst = 0;
-        
+
         // r, 0
         // o, 1
         // y, 2
@@ -109,7 +109,7 @@ public class Problem
         Dictionary<char, int> wp_idxs = wp_ptn
             .Select((elem, idx) => (elem, idx))
             .ToDictionary();
-        
+
         int prev_wp_idx = 0;
         foreach (char wp in prog)
         {
@@ -155,7 +155,8 @@ public class Problem
             try
             {
                 des_wp = prog[idx_prog];
-            } catch (IndexOutOfRangeException)
+            }
+            catch (IndexOutOfRangeException)
             {
                 break;
             }
