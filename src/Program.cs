@@ -15,5 +15,6 @@ class Program
 
         var day_3 = new Day3.Problem();
         day_3.Part1();
+        day_3.Part2();
     }
 }

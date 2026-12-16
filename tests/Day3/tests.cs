@@ -66,6 +66,62 @@ public class Day3Tests
 
     [Theory]
     [InlineData(
+        """
+        #...#
+        .....
+        .....
+        .....
+        #...#
+        """,
+    1)]
+    [InlineData(
+        """
+        ..#..
+        .....
+        #...#
+        .....
+        ..#..
+        """,
+    1)]
+    [InlineData(
+        """
+        ..#....
+        ....#..
+        .#....#
+        ...#...
+        #....#.
+        ..#....
+        ....#..
+        """,
+    6)]
+    [InlineData(
+        """
+        #.###
+        .##.#
+        ##.##
+        .#.#.
+        .##.#
+        """,
+    5)]
+    [InlineData(
+        """
+        #######
+        #######
+        #######
+        #######
+        #######
+        #######
+        #######
+        """,
+    196)]
+    public void CorrectNumSquaresRot(string grid, int exp)
+    {
+        int num_squares = Program.Day3.Problem.GetNumSquaresRot(grid);
+        Assert.Equal(num_squares, exp);
+    }
+
+    [Theory]
+    [InlineData(
         "",
         "src is empty."
     )]
