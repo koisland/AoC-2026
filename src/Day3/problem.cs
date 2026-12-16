@@ -71,7 +71,7 @@ public readonly struct Grid
         {
             int x = idx / Dim;
             int y = idx % Dim;
-            yield return new Position { X = x, Y = y, Val = val, Idx = idx};
+            yield return new Position { X = x, Y = y, Val = val, Idx = idx };
         }
     }
 
@@ -83,7 +83,8 @@ public readonly struct Grid
             try
             {
                 grid[x * Dim + y] = c;
-            } catch (ArgumentOutOfRangeException)
+            }
+            catch (ArgumentOutOfRangeException)
             {
                 continue;
             }
@@ -125,7 +126,7 @@ public class Problem
             {
 
                 // Rotate point 2 about point 1. CCW so add PI since grid is top-> down
-                var pos_rot = pos_2.Rotate(pos_1.X, pos_1.Y, Math.PI + (Math.PI  / 2));
+                var pos_rot = pos_2.Rotate(pos_1.X, pos_1.Y, Math.PI + (Math.PI / 2));
                 // Skip if OOB
                 if (
                     pos_rot.X < 0 || pos_rot.X > grid.Dim ||
@@ -154,7 +155,7 @@ public class Problem
                     // Console.WriteLine($"X={pos_1.X}; Y={pos_1.Y}");
                     // Console.WriteLine($"X2={pos_2.X}; Y2={pos_2.Y}");
                     // Console.WriteLine($"rX={pos_rot.X}; rY={pos_rot.Y}");
-                    // Console.WriteLine($"dX={x_diag}; dY={y_diag};");                    
+                    // Console.WriteLine($"dX={x_diag}; dY={y_diag};");
                     num_squares += 1;
                 }
             }

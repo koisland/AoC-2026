@@ -13,8 +13,11 @@ class Program
         // day_2.Part1();
         // day_2.Part2();
 
-        var day_3 = new Day3.Problem();
-        day_3.Part1();
-        day_3.Part2();
+        // var day_3 = new Day3.Problem();
+        // day_3.Part1();
+        // day_3.Part2();
+
+        var day_4 = new Day4.Problem();
+        day_4.Part1();
     }
 }
