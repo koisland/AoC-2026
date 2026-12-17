@@ -109,4 +109,13 @@ public class Problem
         int num_instr = FindMinInstructions(src);
         Console.WriteLine(num_instr);
     }
+
+    public void Part2()
+    {
+        Console.Error.WriteLine("Day 4 - Part 2");
+        string src = File.ReadAllText(input);
+        src = src.Replace("\n", string.Empty);
+        int num_instr = FindMinInstructions([src]);
+        Console.WriteLine(num_instr);
+    }
 }

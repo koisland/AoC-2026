@@ -18,6 +18,7 @@ class Program
         // day_3.Part2();
 
         var day_4 = new Day4.Problem();
-        day_4.Part1();
+        // day_4.Part1();
+        day_4.Part2();
     }
 }
