@@ -8,10 +8,11 @@ public class Problem
     public static string FindMinInstruction(string line)
     {
         int l = line.Length;
-        // Console.Error.WriteLine($"{line}");
-        HashSet<char> all_chars = [.. line
+        HashSet<char> all_chars = [..
+            line
             .Select(e => e)
-            .Where(e => e != '?')];
+            .Where(e => e != '?')
+        ];
 
         // Short-circuit if 0 or 1 length.
         if (all_chars.Count == 0)
@@ -22,60 +23,67 @@ public class Problem
         {
             return string.Join(string.Empty, all_chars);
         }
+        ;
 
         string min_instr = "";
         for (int i = 1; i < l + 1; i += 1)
         {
-            string substr = line[0..i];
-            string next_substr = line[i..Math.Min(i + i, l)];
-
-            int l_diff = substr.Length - next_substr.Length;
-            // Need to be same length.
-            if (l_diff > 0)
+            // Find all non-overlapping intervals
+            int j = i;
+            List<string> all_substrs = [line[0..i]];
+            int substr_len = i;
+            while (j < l)
             {
-                string diff = new('?', l_diff);
-                next_substr += diff;
+                string next_substr = line[j..Math.Min(j + i, l)];
+                int l_diff = substr_len - next_substr.Length;
+                // Need to be same length.
+                if (l_diff > 0)
+                {
+                    string diff = new('?', l_diff);
+                    next_substr += diff;
+                }
+                all_substrs.Add(next_substr);
+                j += i;
             }
 
             // Check if each character equals
             bool is_equal = true;
             // Clear min_instr to build on
             min_instr = "";
-            foreach ((char c1, char c2) in substr.Zip(next_substr))
+            // Go through all positions across all windows
+            for (int k = 0; k < substr_len; k += 1)
             {
-                bool c1_qst = c1 == '?';
-                bool c2_qst = c2 == '?';
-                bool c_is_equal = c1 == c2 || c1_qst || c2_qst;
-                if (!c_is_equal)
+                // Have to be all the same
+                // One character w/o ?
+                var chars = all_substrs.Select(s => s[k])
+                    .Where(c => c != '?')
+                    .Distinct()
+                    .ToArray();
+
+                // Ambiguity where more than one character. Skip
+                // Otherwise, is wildcard charcter or single unambiguous character.
+                if (chars.Length > 1)
                 {
                     is_equal = false;
                     break;
                 }
-                if (c1_qst & c2_qst)
-                {
-                    // TODO: This needs to use an existing character to avoid increasing costs.
-                    min_instr += all_chars.First();
-                }
-                else if (c1_qst)
-                {
-                    min_instr += c2;
-                }
                 else
                 {
-                    min_instr += c1;
+                    var new_char = chars.Length == 0 ? 'r' : chars[0];
+                    min_instr += new_char;
                 }
             }
 
             // Check if all characters present
             bool has_all_chars = all_chars
                 .Intersect(
-                    substr.Union(next_substr).Order().Distinct()
+                    all_substrs.SelectMany(s => s).Order().Distinct()
                 ).Count() == all_chars.Count;
 
             // Equal and all characters are accounted for. Greedy break early.
             if (is_equal && has_all_chars)
             {
-                // Console.Error.WriteLine($"{substr},{next_substr},{is_equal & has_all_chars}, {min_instr}");
+                // Console.Error.WriteLine($"{line}: {min_instr}");
                 break;
             }
         }

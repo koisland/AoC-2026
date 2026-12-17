@@ -9,11 +9,16 @@ public class Day4Tests
     [InlineData("??b?????", "b")]
     [InlineData("???", "r")]
     [InlineData("rgbrgbrgbr", "rgb")]
+    [InlineData("r???g", "rgr")]
+    [InlineData("y????g?", "yg")]
+    [InlineData("yr????y?", "yr")]
+    [InlineData("??gb??", "gb")]
+    [InlineData("???vo?", "ov")]
+    [InlineData("????r?o?", "orr")]
     public void MinNumInstruction(string src, string exp)
     {
         string min_instr = Program.Day4.Problem.FindMinInstruction(src);
-        // Console.Error.WriteLine(min_instr);
-        Assert.Equal(min_instr, exp);
+        Assert.Equal(exp, min_instr);
     }
 
     [Fact]
